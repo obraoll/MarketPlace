@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     API_PREFIX: str = "/api/v1"
     
     # Database
-    DATABASE_URL: str = "postgresql://user:password@localhost:5432/marketplace_db"
+    DATABASE_URL: str = "mysql+pymysql://marketplace_user:password123@localhost:3306/marketplace_db"
     
     # JWT - clé fixe en dev si .env absent
     SECRET_KEY: str = "CHANGE_THIS_IN_PRODUCTION"

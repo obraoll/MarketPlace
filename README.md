@@ -2,7 +2,7 @@
 
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115.0-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?logo=react)](https://react.dev/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14+-336791?logo=postgresql)](https://www.postgresql.org/)
+[![MySQL](https://img.shields.io/badge/MySQL-8+-4479A1?logo=mysql)](https://www.mysql.com/)
 [![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python)](https://www.python.org/)
 
 Plateforme e-commerce de type marketplace pour produits reconditionnés, inspirée de Back Market.
@@ -58,23 +58,21 @@ marketplace/
 
 - Python 3.11+
 - Node.js 18+
-- PostgreSQL 14+
+- MySQL 8+ (ou WampServer)
 
 ### 1. Cloner le projet
 
 ```bash
-git clone <marketplace>
-cd marketplace
+git clone https://github.com/obraoll/MarketPlace.git
+cd MarketPlace
 ```
 
 ### 2. Configuration de la base de données
 
-Créez une base de données PostgreSQL :
+Créez la base MySQL avec le script fourni :
 
-```sql
-CREATE DATABASE marketplace_db;
-CREATE USER marketplace_user WITH PASSWORD 'votre_mot_de_passe';
-GRANT ALL PRIVILEGES ON DATABASE marketplace_db TO marketplace_user;
+```bash
+mysql -u root -p < backend/setup_mysql.sql
 ```
 
 ### 3. Backend
@@ -97,7 +95,7 @@ cp .env.example .env
 Fichier `.env` :
 
 ```env
-DATABASE_URL=postgresql://marketplace_user:votre_mot_de_passe@localhost:5432/marketplace_db
+DATABASE_URL=mysql+pymysql://marketplace_user:password123@localhost:3306/marketplace_db
 SECRET_KEY=votre-cle-secrete-super-longue-et-complexe
 OPENAI_API_KEY=sk-xxx  # Optionnel pour l'IA
 AI_PROVIDER=openai
@@ -127,6 +125,14 @@ npm run dev
 ```
 
 Application disponible sur : http://localhost:5173
+
+### Avec Docker
+
+```bash
+docker compose up --build
+```
+
+Lance MySQL, l'API et le frontend en une commande.
 
 ## 🛠️ Utilisation du CLI
 
@@ -282,7 +288,7 @@ npm test
 
 ```bash
 # Variables d'environnement requises
-DATABASE_URL=postgresql://...
+DATABASE_URL=mysql+pymysql://...
 SECRET_KEY=...
 OPENAI_API_KEY=...  # Optionnel
 ```
@@ -306,19 +312,8 @@ npm run build
 
 ## 📚 Documentation
 
-- [Cahier des charges](docs/CAHIER_DES_CHARGES.md)
 - [Documentation technique](docs/DOCUMENTATION_TECHNIQUE.md)
 - [Diagrammes UML](docs/)
-
-## 🤝 Contribution
-
-Les contributions sont les bienvenues !
-
-1. Fork le projet
-2. Créer une branche (`git checkout -b feature/AmazingFeature`)
-3. Commit (`git commit -m 'Add AmazingFeature'`)
-4. Push (`git push origin feature/AmazingFeature`)
-5. Ouvrir une Pull Request
 
 ## 📄 Licence
 
@@ -326,15 +321,10 @@ Projet à usage pédagogique et démonstratif.
 
 ## 👨‍💻 Auteur
 
-**Obraoll Dawn-smith**  
-Formation : BTS SIO SLAM  
-Année : 2025 - 2026
+**Obraoll Dawn-Smith**  
+Projet réalisé pendant le BTS SIO SLAM (INSTA Paris), 2025-2026
 
 ## 📞 Contact
 
 - Email : smithdawnmaleka@gmail.com
-- LinkedIn : [Dawn smith MALEKA](https://www.linkedin.com/in/dawn-smith-obraoll/)
-
----
-
-⭐ **Si ce projet vous a plu, n'hésitez pas à mettre une étoile !**
+- LinkedIn : [Obraoll Dawn-Smith](https://www.linkedin.com/in/dawn-smith-obraoll/)
